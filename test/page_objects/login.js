@@ -1,27 +1,28 @@
-import { $ } from "@wdio/globals"
+import { $ } from "@wdio/globals";
 import Page from "./base.js";
+import credentials from "../credentials.json" with { type: "json" };
 
 class LoginPage extends Page {
-    get inputUsername() {
-        return $("#username");
+    get usernameInput() {
+        return $("input[data-testid='login-username']");
     }
 
-    get inputPassword() {
-        return $("#password");
+    get passwordInput() {
+        return $("input[data-testid='login-password']");
     }
 
-    get btnSubmit() {
-        return $("button[type='submit']");
+    get loginButton() {
+        return $("button[data-testid='login-submit']");
     }
 
-    async login(username, password) {
-        await this.inputUsername.setValue(username);
-        await this.inputPassword.setValue(password);
-        await this.btnSubmit.click();
+    async login() {
+        await this.usernameInput.setValue(credentials.username);
+        await this.passwordInput.setValue(credentials.password);
+        await this.loginButton.click();
     }
 
     open() {
-        return super.open("login");
+        return super.open("");
     }
 }
 
