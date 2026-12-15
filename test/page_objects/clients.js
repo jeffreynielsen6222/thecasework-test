@@ -1,25 +1,33 @@
 import { $ } from "@wdio/globals";
 import Page from "./base.js";
-import LoginPage from "./login.js";
 import DashboardPage from "./dashboard.js";
 
-export default class ClientsPage extends Page {
+class ClientsPage extends Page {
+    get searchInput() {
+        return $("input[data-testid='search-input']");
+    }
+
     get createButton() {
         return $("button[data-testid='parties-create-button']");
     }
-
     get importButton() {
         return $("button[data-testid='parties-import-button']");
     }
 
+    async getClientNames () {
+        return $$(".fui-Persona__primaryText > .fui-Text")
+            .map(async (element) => await element.getText());
+    }
+
+    async searchClients(query) {
+        await this.searchInput.setValue(query);
+        return this.getClientNames();
+    }
+
     async init() {
-        const context = await LoginPage.open();
-        await LoginPage.login();
-        try {
-            await DashboardPage.clientsButton.waitForExist({timeout: 5000});
-        } catch {
-            await context.refresh();
-        }
+        await DashboardPage.init();
         await DashboardPage.clientsButton.click();
     }
 }
+
+export default new ClientsPage();

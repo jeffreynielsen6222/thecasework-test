@@ -1,14 +1,15 @@
 import { $ } from "@wdio/globals";
+import Page from "../base.js";
 import ClientsPage from "../clients.js";
 
-class CreateClient extends ClientsPage {
+class CreateClient extends Page {
     get dialog() {
         return $("//div[@role='dialog'][contains(.//h2,'Create New Client')]");
     }
 
     async init() {
-        await super.init();
-        await super.createButton.click();
+        await ClientsPage.init();
+        await ClientsPage.createButton.click();
     }
 }
 
