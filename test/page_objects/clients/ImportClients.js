@@ -1,5 +1,5 @@
 import { $ } from "@wdio/globals";
-import ClientsPage from "../clients.js";
+import ClientsPage from "../ClientsPage.js";
 
 class ImportClients extends Page {
     get dialog() {

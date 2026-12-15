@@ -1,5 +1,5 @@
 import { expect } from "@wdio/globals";
-import CreateClient from "../page_objects/clients/create_dialog.js";
+import CreateClient from "../page_objects/clients/CreateClient.js";
 
 describe("Create Client Dialog", () => {
     beforeEach(async () => {

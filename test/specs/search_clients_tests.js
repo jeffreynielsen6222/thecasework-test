@@ -1,5 +1,5 @@
 import { expect } from "@wdio/globals";
-import ClientsPage from "../page_objects/clients.js"
+import ClientsPage from "../page_objects/ClientsPage.js"
 
 describe("Search Clients", () => {
     beforeEach(async () => {

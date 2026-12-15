@@ -1,5 +1,5 @@
 import { $ } from "@wdio/globals";
-import Page from "./base.js";
+import Page from "./Page.js";
 import credentials from "../credentials.json" with { type: "json" };
 
 class LoginPage extends Page {

@@ -1,6 +1,6 @@
 import { $ } from "@wdio/globals";
-import Page from "./base.js";
-import DashboardPage from "./dashboard.js";
+import Page from "./Page.js";
+import DashboardPage from "./DashboardPage.js";
 
 class ClientsPage extends Page {
     get searchInput() {
