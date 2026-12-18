@@ -8,12 +8,12 @@ class DashboardPage extends Page {
     }
 
     async init() {
-        const context = await LoginPage.open();
+        LoginPage.open();
         await LoginPage.login();
         try {
             await this.clientsButton.waitForExist({timeout: 3000});
         } catch {
-            await context.refresh();
+            await browser.refresh();
         }
     }
 }

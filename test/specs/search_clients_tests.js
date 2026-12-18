@@ -2,9 +2,14 @@ import { expect } from "@wdio/globals";
 import ClientsPage from "../page_objects/ClientsPage.js"
 
 describe("Search Clients", () => {
-    beforeEach(async () => {
-        await ClientsPage.init()
+    before(async () => {
+        await ClientsPage.init();
     });
+
+    beforeEach(async () => {
+        await browser.refresh();
+        await ClientsPage.tableBody.waitForExist();
+    })
 
     it("Searching the full client name should return the desired client", async () => {
         for (const client of await ClientsPage.getClientNames()) {
@@ -13,7 +18,17 @@ describe("Search Clients", () => {
         }
     });
 
-    // TODO: Searching the beginning of the client name should return the desired client
+    it("Searching the beginning of the client name should return the desired client", async () => {
+        const clientNames = await ClientsPage.getClientNames();
+        console.log("CLIENTNAMES:");
+        console.log(clientNames);
+        for (const client of clientNames) {
+            const partialName = ClientsPage.partialClientName(client);
+            const searchResults = await ClientsPage.searchClients(partialName);
+            expect(searchResults).toContain(client);
+        }
+    });
+
     // TODO: Searching a part of the client name not including the beginning should return the desired client
     // TODO: Should not be case sensitive
     // TODO: Clearing the field should return all clients

@@ -1,4 +1,5 @@
 import { $ } from "@wdio/globals";
+import Page from "./Page.js";
 import ClientsPage from "../ClientsPage.js";
 
 class ImportClients extends Page {

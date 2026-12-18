@@ -14,6 +14,10 @@ class ClientsPage extends Page {
         return $("button[data-testid='parties-import-button']");
     }
 
+    get tableBody() {
+        return $(".fui-TableBody");
+    }
+
     async getClientNames () {
         return $$(".fui-Persona__primaryText > .fui-Text")
             .map(async (element) => await element.getText());
@@ -22,6 +26,12 @@ class ClientsPage extends Page {
     async searchClients(query) {
         await this.searchInput.setValue(query);
         return this.getClientNames();
+    }
+
+    partialClientName(clientName, includeBeginning = true) {
+        const indexA = 1 + Math.random() * (clientName.length - 1);
+        const indexB = 1 + Math.random() * (clientName.length - 1);
+        return clientName.substring(includeBeginning ? 0 : indexA, indexB);
     }
 
     async init() {
