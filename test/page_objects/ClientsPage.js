@@ -29,8 +29,8 @@ class ClientsPage extends Page {
     }
 
     partialClientName(clientName, includeBeginning = true) {
-        const indexA = 1 + Math.random() * (clientName.length - 1);
-        const indexB = 1 + Math.random() * (clientName.length - 1);
+        const indexA = 1 + Math.floor(Math.random() * (clientName.length - 1));
+        const indexB = 1 + indexA + Math.floor(Math.random() * (clientName.length - indexA));
         return clientName.substring(includeBeginning ? 0 : indexA, indexB);
     }
 
